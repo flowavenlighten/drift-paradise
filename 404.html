@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>404 – Drift Paradise</title>
+<link rel="icon" type="image/png" href="/drift-paradise/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Manrope:wght@500;700;800&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080a;--surf:#131418;--line:#2e3138;--text:#fff;--body:#d6d8dd;--mute:#9a9ea8;--yel:#ffc800;--head:"Exo 2","Arial Narrow",system-ui,sans-serif;color-scheme:dark}
+:root[data-theme="light"]{--bg:#e9eaec;--surf:#fff;--line:#cdd0d6;--text:#0b0b0d;--body:#23252b;--mute:#575b65;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:500 16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+html[lang=ar] body{font-family:"Noto Sans Arabic",Manrope,system-ui,sans-serif}
+html[lang=ja] body{font-family:"Noto Sans JP",Manrope,system-ui,sans-serif}
+.tape{flex:none;height:18px;background:repeating-linear-gradient(-45deg,var(--yel) 0 22px,#08080a 22px 44px)}
+main{flex:1;display:grid;place-items:center;padding:40px 16px}
+.box{width:min(640px,100%);background:var(--surf);border:1px solid var(--line);border-top:5px solid var(--yel);padding:clamp(24px,5vw,44px)}
+.logo{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:italic 900 20px/1 var(--head);letter-spacing:.01em;text-transform:uppercase}
+.logo img{width:40px;height:40px;display:block}
+.code{margin:28px 0 0;font:italic 900 clamp(72px,18vw,128px)/.9 var(--head);color:var(--yel);letter-spacing:-.02em}
+h1{margin:10px 0 8px;font:italic 800 clamp(22px,4.4vw,30px)/1.2 var(--head);color:var(--text)}
+html[lang=ar] h1,html[lang=ja] h1{font-style:normal;font-family:inherit;font-weight:700}
+p{margin:0 0 26px;color:var(--body)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--yel);color:#08080a;text-decoration:none;font:800 15.5px/1 Manrope,system-ui,sans-serif;transform:skewX(-10deg)}
+.btn span{display:inline-block;transform:skewX(10deg)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+html[dir=rtl] .arr{transform:scaleX(-1)}
+.addr{margin:22px 0 0;font:700 12.5px/1.4 ui-monospace,Consolas,monospace;color:var(--mute);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<main>
+  <div class="box">
+    <a class="logo" href="/drift-paradise/"><img src="/drift-paradise/icon-192.png" alt="" width="40" height="40">Drift Paradise</a>
+    <div class="code" aria-hidden="true">404</div>
+    <h1 id="t">This page doesn't exist</h1>
+    <p id="d">This address doesn't exist or the link is out of date.</p>
+    <a class="btn" id="b" href="/drift-paradise/"><span><span class="arr">←</span> <span id="bt">Back to the guide</span></span></a>
+    <div class="addr" id="a" dir="ltr"></div>
+  </div>
+</main>
+<div class="tape" aria-hidden="true"></div>
+<script>
+(function(){
+  var T={pl:['Nie ma takiej strony','Ten adres nie istnieje albo link jest nieaktualny.','Wróć do poradnika'],
+    en:["This page doesn't exist","This address doesn't exist or the link is out of date.",'Back to the guide'],
+    ru:['Такой страницы нет','Этот адрес не существует или ссылка устарела.','Вернуться к руководству'],
+    uk:['Такої сторінки немає','Ця адреса не існує або посилання застаріло.','Повернутися до посібника'],
+    es:['Esta página no existe','Esta dirección no existe o el enlace está desactualizado.','Volver a la guía'],
+    pt:['Esta página não existe','Este endereço não existe ou o link está desatualizado.','Voltar ao guia'],
+    tr:['Böyle bir sayfa yok','Bu adres mevcut değil veya bağlantı eskimiş.','Rehbere dön'],
+    fr:["Cette page n'existe pas","Cette adresse n'existe pas ou le lien n'est plus à jour.",'Retour au guide'],
+    ar:['هذه الصفحة غير موجودة','هذا العنوان غير موجود أو أن الرابط قديم.','العودة إلى الدليل'],
+    ja:['このページは存在しません','このアドレスは存在しないか、リンクが古くなっています。','ガイドに戻る']};
+  var l=null;try{l=localStorage.getItem('dp-lang')}catch(e){}
+  if(!l||!T[l]){var n=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase().slice(0,2);l=T[n]?n:'en'}
+  try{var th=localStorage.getItem('dp-theme');if(th==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}
+  var L=T[l],h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('t').textContent=L[0];document.getElementById('d').textContent=L[1];document.getElementById('bt').textContent=L[2];
+  document.title='404 – '+L[0]+' · Drift Paradise';
+  document.getElementById('a').textContent=location.host+location.pathname;
+})();
+</script>
+</body>
+</html>
