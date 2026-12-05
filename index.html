@@ -1117,7 +1117,6 @@ tr.out .an-i{border-color:#ff5c5c}
 </style>
 </head>
 <body>
-<div class="notice" id="notice" role="note"></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#start"><img src="assets/5658023f7fac.png" alt="" width="39" height="36">DRIFT PARADISE</a>
@@ -1707,7 +1706,7 @@ function buildSim(host){
 }
 
 const NOTICE={"pl": ["Projekt społecznościowy", "Ta strona nie jest w żaden sposób wspierana ani zatwierdzana przez oficjalne zasoby Drift Paradise."], "en": ["Community project", "This website is not supported or endorsed in any way by official Drift Paradise resources."], "ru": ["Проект сообщества", "Этот сайт никак не поддерживается и не одобряется официальными ресурсами Drift Paradise."], "uk": ["Проєкт спільноти", "Цей сайт ніяк не підтримується й не схвалюється офіційними ресурсами Drift Paradise."], "es": ["Proyecto de la comunidad", "Este sitio no cuenta con el apoyo ni la aprobación de los recursos oficiales de Drift Paradise."], "pt": ["Projeto da comunidade", "Este site não é apoiado nem aprovado de nenhuma forma pelos recursos oficiais do Drift Paradise."], "tr": ["Topluluk projesi", "Bu site, Drift Paradise'ın resmi kaynakları tarafından hiçbir şekilde desteklenmemekte veya onaylanmamaktadır."], "fr": ["Projet communautaire", "Ce site n’est en aucune façon soutenu ni approuvé par les ressources officielles de Drift Paradise."], "ar": ["مشروع مجتمعي", "هذا الموقع غير مدعوم أو معتمد بأي شكل من قبل الموارد الرسمية لـ Drift Paradise."], "ja": ["コミュニティプロジェクト", "このサイトは、Drift Paradise の公式リソースによる支援や承認を一切受けていません。"]};
-function renderNotice(){
+function renderNotice(){if(!id('notice'))return;
   const n=NOTICE[cur]||NOTICE.en,box=id('notice');box.textContent='';
   const w=$('div','wrap'),ic=$('span','ni');ic.appendChild(icon(20));
   const tx=$('p');tx.appendChild($('b',0,n[0]+(cur==='ja'?'：':'. ')));tx.appendChild(document.createTextNode(n[1]));
