@@ -1130,7 +1130,7 @@ tr.out .an-i{border-color:#ff5c5c}
         <button type="button" data-theme="dark">☾</button><button type="button" data-theme="light">☀</button>
       </div>
       <div class="seg" role="group" id="lang" aria-label="Language">
-        <button type="button" data-l="pl">PL</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button><button type="button" data-l="uk">UK</button><button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button><button type="button" data-l="tr">TR</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar">AR</button><button type="button" data-l="ja">JA</button>
+        <button type="button" data-l="pl" title="Polski" lang="pl">POL</button><button type="button" data-l="en" title="English" lang="en">ENG</button><button type="button" data-l="ru" title="Русский" lang="ru">RUS</button><button type="button" data-l="uk" title="Українська" lang="uk">UKR</button><button type="button" data-l="es" title="Español" lang="es">SPA</button><button type="button" data-l="pt" title="Português" lang="pt">POR</button><button type="button" data-l="tr" title="Türkçe" lang="tr">TUR</button><button type="button" data-l="fr" title="Français" lang="fr">FRA</button><button type="button" data-l="ar" title="العربية" lang="ar">ARA</button><button type="button" data-l="ja" title="日本語" lang="ja">JPN</button>
       </div>
       <select id="langsel" aria-label="Language"></select>
     </div>
@@ -1581,7 +1581,7 @@ function buildSim(host){
   ex.appendChild(mkB(NT.why,eWhy));ex.appendChild(mkB(NT.what,eWhat));ex.appendChild(eF);wrap.appendChild(ex);
   wrap.appendChild($('p','sim-disc',NT.disc));
   const FORM=['αf = δ − atan((vy + lf·r)/vx) > αpeak  ⇒  Fyf ≈ const;   lf·Fyf·cosδ < lr·Fyr',
-              'β = −atan(vy/vx);   Iz·ṙ = lf·Fyf·cosδ − lr·Fyr ≈ 0;   δ < 0 (kontra / counter-steer)',
+              'β = −atan(vy/vx);   Iz·ṙ = lf·Fyf·cosδ − lr·Fyr ≈ 0;   δ < 0 (counter-steer)',
               'lf·Fyf·cosδ ≫ lr·Fyr  ⇒  Iz·ṙ ≫ 0  ⇒  r, β ↑;   R ≈ v / |r|'];
   function upd(force){
     tb.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===sel));b.classList.toggle('on',i===sel)});
@@ -2242,7 +2242,7 @@ function buildSim2(host){
   const gH=mk('',eH),gS=mk('',eS),gP=mk('',eP);
   ex.appendChild(gH);ex.appendChild(gS);ex.appendChild(gP);ex.appendChild(mk(NT.ph[1],eB));ex.appendChild(mk(NT.ph[3],eA));ex.appendChild(eF);wrap.appendChild(ex);
   wrap.appendChild($('p','sim-disc',NT.disc));
-  eF.textContent='Fzf = m·g·lr/L ± ΔFprop − m·a·h·κ/L   (2. rzędu: ωn, ζ)    Fzr = m·g·lf/L ∓ ΔFprop + m·a·h·κ/L\ncap = √((μ·Fz)² − Fx²)    OS = (lf·capF − lr·capR) / (lf·capF + lr·capR)';
+  eF.textContent='Fzf = m·g·lr/L ± ΔFprop − m·a·h·κ/L   (2nd order: ωn, ζ)    Fzr = m·g·lf/L ∓ ΔFprop + m·a·h·κ/L\ncap = √((μ·Fz)² − Fx²)    OS = (lf·capF − lr·capR) / (lf·capF + lr·capR)';
   function upd(force){
     sel.forEach((v,gi)=>btns[gi].forEach((b,i)=>{b.classList.toggle('on',i===v);b.setAttribute('aria-pressed',String(i===v))}));
     cells.forEach(([b,h,s,p])=>{const on=h===sel[0]&&s===sel[1]&&p===sel[2];b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
