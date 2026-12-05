@@ -992,17 +992,6 @@ header .wrap,.notice .wrap{max-width:1400px}
 #im-fav .favi{width:18px;height:18px}
 @media (max-width:520px){.favb{top:8px;inset-inline-end:8px;width:34px;height:34px}.favs{padding:12px}.favc{padding:7px 11px;font-size:12.5px}}
 /* /fv-css */
-/* tr-css */
-.sim4 .sim4-bg{grid-column:1/-1;position:relative}
-.sim4 .sim4-bg>b{font:800 14px/1.3 Manrope,sans-serif;color:var(--text);text-transform:none;letter-spacing:0}
-.sim4 .sim4-rg{width:100%;margin:6px 0 0}
-.sim4-ticks{position:relative;height:30px;margin:2px 9px 0}
-.sim4-tk{position:absolute;transform:translateX(-50%);font:800 10.5px/1.2 Manrope,sans-serif;color:var(--yel);white-space:nowrap}
-[dir=rtl] .sim4-tk{transform:translateX(50%)}
-.sim4-tk::before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:5px;background:var(--yel)}
-.sim4-sides{display:flex;justify-content:space-between;font:700 12px/1.2 Manrope,sans-serif;color:var(--mute)}
-.sim4 .sim2-sel .sim-surf{grid-column:1/-1}
-/* /tr-css */
 /* ux-css */
 html.fs1 main,html.fs1 #foot,html.fs1 .dlg-in{zoom:1.12}
 html.fs2 main,html.fs2 #foot,html.fs2 .dlg-in{zoom:1.25}
@@ -1111,6 +1100,17 @@ tr.out .an-i{border-color:#ff5c5c}
 .wh-rg{font:700 11px/1 Manrope,sans-serif;color:#9aa0ab;direction:ltr}
 .wh-r.ok .wh-bar i{background:#7bf0a8}
 /* /ux-css */
+/* tr-css */
+.sim4 .sim4-bg{grid-column:1/-1;position:relative}
+.sim4 .sim4-bg>b{font:800 14px/1.3 Manrope,sans-serif;color:var(--text);text-transform:none;letter-spacing:0}
+.sim4 .sim4-rg{width:100%;margin:6px 0 0}
+.sim4-ticks{position:relative;height:30px;margin:2px 9px 0}
+.sim4-tk{position:absolute;transform:translateX(-50%);font:800 10.5px/1.2 Manrope,sans-serif;color:var(--yel);white-space:nowrap}
+[dir=rtl] .sim4-tk{transform:translateX(50%)}
+.sim4-tk::before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:5px;background:var(--yel)}
+.sim4-sides{display:flex;justify-content:space-between;font:700 12px/1.2 Manrope,sans-serif;color:var(--mute)}
+.sim4 .sim2-sel .sim-surf{grid-column:1/-1}
+/* /tr-css */
 /* upd-css */
 .xupd{margin:6px 0 0;font:700 12px/1.4 Manrope,sans-serif;color:var(--mute)}
 /* /upd-css */
@@ -2146,7 +2146,6 @@ function buildSim4(host){
   const sg=$('div','sim2-sel'),g1=$('div','sim2-g sim4-bg'),lab=$('b'),rgb=$('input','sim-rg sim4-rg'),ticks=$('div','sim4-ticks'),sides=$('div','sim4-sides');
   rgb.type='range';rgb.min=20;rgb.max=70;rgb.step=1;rgb.value=42;rgb.setAttribute('aria-label',NT.lab);
   g1.appendChild(lab);g1.appendChild(rgb);
-  [['AE86',0.40],['S13',0.405],['180SX',0.42]].forEach(([n,v],i)=>{const tk=$('span','sim4-tk',n);tk.style.insetInlineStart=((v*100-20)/50*100)+'%';tk.style.top=(i*14)+'px';ticks.appendChild(tk)});g1.appendChild(ticks);
   sides.appendChild($('span',0,'◀ '+NT.rear));sides.appendChild($('span',0,NT.front+' ▶'));g1.appendChild(sides);sg.appendChild(g1);
   sg.appendChild(surfRow(()=>{t=0;upd(true)},NT.surf,SS));wrap.appendChild(sg);
   const cvh=$('div','sim-cv'),cv=document.createElement('canvas');cv.setAttribute('role','img');cvh.appendChild(cv);wrap.appendChild(cvh);
