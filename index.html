@@ -3132,7 +3132,7 @@ function uxRender(){const T=UX();uxWire();
   rdSync();cnSync()}
 /* /ux-js */
 /* pw-js */
-const DPVER='d1075f7606';
+const DPVER='329e2b580d';
 (function(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const m=document.createElement('meta');m.name='theme-color';m.content='#08080a';document.head.appendChild(m);
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
@@ -3523,6 +3523,16 @@ if(!still){
 theme(store.get('dp-theme'));
 qzWire();xInit();render();fitHeader();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeader);
 gotoHash();addEventListener('hashchange',gotoHash);
+/* gc-js */
+(function(){if(location.hostname!=='flowavenlighten.github.io')return;
+  let ready=false,sent=null;
+  function lang(){try{if(!ready||!window.goatcounter||!goatcounter.count||typeof cur==='undefined'||cur===sent)return;sent=cur;goatcounter.count({path:'lang-'+cur,title:'Language: '+cur,event:true})}catch(e){}}
+  const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.setAttribute('data-goatcounter','https://driftparadise.goatcounter.com/count');
+  sc.onload=()=>{ready=true;setTimeout(lang,500)};
+  addEventListener('load',()=>document.head.appendChild(sc));
+  {const _r=render;render=function(){_r();lang()}}
+})();
+/* /gc-js */
 /* upd-js */
 const UPD_D='2026-12-06',UPD_T={pl:'Ostatnia aktualizacja',en:'Last updated',ru:'Последнее обновление',uk:'Останнє оновлення',es:'Última actualización',pt:'Última atualização',tr:'Son güncelleme',fr:'Dernière mise à jour',ar:'آخر تحديث',ja:'最終更新'};
 function updFoot(){const f=id('foot');if(!f)return;f.querySelectorAll('.xupd').forEach(e=>e.remove());let d=UPD_D;
