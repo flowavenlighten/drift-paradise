@@ -1,12 +1,12 @@
 {
- "name": "Drift Paradise – Handling guide",
+ "name": "Drift Paradise (MTA:SA) – Handling guide",
  "short_name": "Drift Paradise",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#08080a",
  "theme_color": "#08080a",
- "description": "Handling guide & player help for Drift Paradise (10 languages).",
+ "description": "Handling guide & player help for Drift Paradise, the MTA:SA drift server (10 languages).",
  "icons": [
   {
    "src": "icon-192.png",
