@@ -4,7 +4,7 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#08080a",
+ "background_color": "#0a0a0c",
  "theme_color": "#08080a",
  "description": "Handling guide & player help for Drift Paradise, the MTA:SA drift server (11 languages).",
  "icons": [
