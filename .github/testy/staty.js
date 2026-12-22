@@ -12,7 +12,7 @@ const d=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10),q=`start=${d(d
   for(const x of j.paths||[]){po=Math.max(po,x.id);const m=String(x.path).match(/zgloszenie\/(\w+)\/(\d+)-(\d+)$/);if(m)((zg[m[1]]=zg[m[1]]||{ile:+m[3],cz:{}}).cz[m[2]]=x.title)}
   if(!j.more||!(j.paths||[]).length)break;await new Promise(r=>setTimeout(r,400))}
  o.zgloszenia=Object.entries(zg).map(([nr,z])=>({nr,kiedy:new Date(parseInt(nr.slice(0,8),36)).toISOString(),ile:z.ile,jest:Object.keys(z.cz).length,tresc:Array.from({length:z.ile},(_,i)=>z.cz[i+1]||'[brak]').join('')}));
- if(process.env.ALARM){const n=o.zgloszenia.filter(z=>Date.now()-new Date(z.kiedy)<864e5+18e5).length;if(o.zgloszeniaBlad){console.log('::error::Nie udało się sprawdzić zgłoszeń: '+o.zgloszeniaBlad);process.exit(1)}
+ if(process.env.ALARM){const n=o.zgloszenia.filter(z=>!z.nr.endsWith('test')&&Date.now()-new Date(z.kiedy)<864e5+18e5).length;if(o.zgloszeniaBlad){console.log('::error::Nie udało się sprawdzić zgłoszeń: '+o.zgloszeniaBlad);process.exit(1)}
   console.log(n?`::error::Nowe zgłoszenia z prostego formularza: ${n}. Napisz do Claude: sprawdź feedback`:'Brak nowych zgłoszeń');process.exit(n?1:0)}
  const key=c.randomBytes(32),iv=c.randomBytes(12),z=c.createCipheriv('aes-256-gcm',key,iv),e=Buffer.concat([z.update(require('zlib').gzipSync(JSON.stringify(o))),z.final()]);
  const rsa=c.publicEncrypt({key:fs.readFileSync(path.join(__dirname,'staty-pub.pem')),oaepHash:'sha256'},key);
