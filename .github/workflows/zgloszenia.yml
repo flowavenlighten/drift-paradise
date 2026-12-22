@@ -1,0 +1,19 @@
+name: Nowe zgłoszenia (prosty formularz)
+# Czerwony wynik = są nowe zgłoszenia; GitHub wysyła wtedy maila. Treść nie trafia do publicznych logów.
+on:
+  schedule:
+    - cron: '41 17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zgloszenia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Czy są nowe zgłoszenia
+        env:
+          GOATCOUNTER_KLUCZ: ${{ secrets.GOATCOUNTER_KLUCZ }}
+          ALARM: '1'
+        run: node .github/testy/staty.js
