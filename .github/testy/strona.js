@@ -26,7 +26,7 @@ const bad=[],add=m=>{bad.push(m);console.log('BŁĄD: '+m)};
   const r=await p.evaluate(()=>{const c={};document.querySelectorAll('[id]').forEach(e=>c[e.id]=(c[e.id]||0)+1);return{cards:document.querySelectorAll('#content .card[id^="s"]').length,lang:document.documentElement.lang,dup:Object.keys(c).filter(k=>c[k]>1)}});
   if(r.cards<16)add(`${l}: tylko ${r.cards} kart`);if(!String(r.lang).startsWith(l))add(`${l}: język strony ${r.lang}`);if(r.dup.length)add(`${l}: zdublowane id ${r.dup}`);
   let txt=await p.evaluate(()=>document.body.innerText);
-  for(const [x,d] of [['srvbtn','srvdlg'],['cheatbtn','cheatdlg'],['jrnlbtn','jrnldlg'],['rulesbtn','rulesdlg'],['compbtn','compdlg'],['mapbtn','mapdlg'],['helpbtn','helpdlg'],['qzbtn','qzdlg'],['im-an','andlg'],['im-gl','gldlg'],['im-cn','cndlg'],['tfbtn','tfdlg']]){
+  for(const [x,d] of [['srvbtn','srvdlg'],['cheatbtn','cheatdlg'],['jrnlbtn','jrnldlg'],['rulesbtn','rulesdlg'],['compbtn','compdlg'],['mapbtn','mapdlg'],['helpbtn','helpdlg'],['qzbtn','qzdlg'],['im-an','andlg'],['im-gl','gldlg'],['im-cn','cndlg'],['tfbtn','tfdlg'],['fq-m','helpdlg'],['fq-d','helpdlg']]){
    const o=await p.evaluate(async([x,d])=>{const e=document.getElementById(x);if(!e)return null;e.click();await new Promise(r=>setTimeout(r,180));const g=document.getElementById(d);const o={open:!!g&&g.open,t:g?g.innerText:''};document.querySelectorAll('dialog[open]').forEach(z=>z.close());return o},[x,d]);
    if(!o||!o.open||o.t.trim().length<20)add(`${l}: okno ${d} się nie otwiera`);else txt+='\n'+o.t}
   const m=txt.match(/.{0,30}(undefined|\bNaN\b|\[object).{0,30}/g);if(m)add(`${l}: zły tekst „${m[0]}”`);
