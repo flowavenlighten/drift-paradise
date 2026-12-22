@@ -1,0 +1,20 @@
+name: Statystyki (zaszyfrowane)
+on:
+  workflow_dispatch:
+    inputs:
+      dni:
+        description: Z ilu ostatnich dni
+        default: '30'
+permissions:
+  contents: read
+jobs:
+  statystyki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobranie statystyk
+        env:
+          GOATCOUNTER_KLUCZ: ${{ secrets.GOATCOUNTER_KLUCZ }}
+          DNI: ${{ inputs.dni }}
+        run: node .github/testy/staty.js
