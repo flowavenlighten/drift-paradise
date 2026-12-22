@@ -13,6 +13,9 @@ const bad=[],add=m=>{bad.push(m);console.log('BŁĄD: '+m)};
  if(!v1||v1!==v2)add(`wersja strony (${v1}) i sw.js (${v2}) się różnią`);
  for(const f of ['404.html','manifest.webmanifest','sitemap.xml','icon-192.png','icon-512.png','apple-touch-icon.png'])if(!fs.existsSync(path.join(ROOT,f)))add('brak pliku '+f);
  for(const f of new Set(html.match(/assets\/[\w./-]+\.\w{2,5}/g)||[]))if(!fs.existsSync(path.join(ROOT,f)))add('brak pliku '+f);
+ // nazwy z odciskiem (np. 180sx-b-f7131c86.webp) bywają składane w skrypcie – szukamy ich po samej nazwie
+ const mam=new Set();(function idz(d){for(const f of fs.readdirSync(d,{withFileTypes:true}))f.isDirectory()?idz(path.join(d,f.name)):mam.add(f.name)})(path.join(ROOT,'assets'));
+ for(const f of new Set(html.match(/[\w-]+-[0-9a-f]{8}\.(?:webp|jpg|png)/g)||[]))if(!mam.has(f))add('brak zdjęcia '+f);
  const b=await chromium.launch();
  const open=async(l,w,h)=>{const c=await b.newContext({viewport:{width:w,height:h||900},serviceWorkers:'block'});const p=await c.newPage();
   await c.route(u=>u.hostname!=='localhost',r=>r.abort());
