@@ -1,6 +1,7 @@
-const pw=require('playwright');(async()=>{for(const [n,tl] of [['chromium',true],['firefox',true],['chromium',false]]){const b=await pw[n].launch();const c=await b.newContext({locale:'pl-PL',viewport:{width:1300,height:900}});const p=await c.newPage();
+const pw=require('playwright');(async()=>{for(const [n,tl] of [['chromium',false]]){const b=await pw[n].launch();const c=await b.newContext({userAgent:n==='chromium'?'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36':undefined,serviceWorkers:'block',locale:'pl-PL',viewport:{width:1300,height:900}});const p=await c.newPage();
  if(!tl)await c.route(/tally\.so/,r=>r.abort());
  p.on('requestfailed',r=>{if(/goatcounter|zgo/.test(r.url()))console.log(n,'PADLO',r.url().slice(0,90),r.failure().errorText)});p.on('response',r=>{if(/goatcounter|zgo/.test(r.url()))console.log(n,'ODP',r.status(),r.url().slice(0,90))});
+ await c.route('https://flowavenlighten.github.io/drift-paradise/',r=>r.fulfill({path:'index.html',contentType:'text/html'}));
  await p.goto('https://flowavenlighten.github.io/drift-paradise/');await p.waitForTimeout(4000);
  await p.click('#tffoot');
  if(tl){await p.waitForTimeout(5000);await p.click('button.tf-altb')}else{await p.waitForSelector('.tf-alt textarea',{state:'visible',timeout:20000});console.log('zapas sam sie pokazal')}
